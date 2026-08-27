@@ -114,7 +114,7 @@ public class TaskCraftController : ControllerBase
         }
     }
 
-    [HttpPut("id{guid}/complete")]
+    [HttpPut("{id:guid}/complete")]
     public IActionResult Complete(Guid id)
     {
         lock (_lock)
