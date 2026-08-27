@@ -113,4 +113,65 @@ public class TaskCraftController : ControllerBase
             return Ok(card);
         }
     }
+
+    [HttpPut("id{guid}/complete")]
+    public IActionResult Complete(Guid id)
+    {
+        lock (_lock)
+        {
+            var card = _cards.FirstOrDefault(c => c.Id == id);
+
+            if (card == null)
+            {
+                return NotFound();
+            }
+
+            if (card.Status == CardStatus.Completed)
+            {
+                return BadRequest("Card is already completed");
+            }
+
+            card.Status = CardStatus.Completed;
+            card.CompletedAt = DateTime.UtcNow;
+
+            return Ok(card);
+        }
+    }
+
+    [HttpPatch("{id:guid}/pending")]
+    public IActionResult MarkPending(Guid id)
+    {
+        lock (_lock)
+        {
+            var card = _cards.FirstOrDefault(c => c.Id == id);
+
+            if (card == null)
+            {
+                return NotFound();
+            }
+
+            card.Status = CardStatus.Pending;
+            card.CompletedAt = null;
+
+            return Ok(card);
+        }
+    }
+
+    [HttpDelete("{id:guid}")]
+    public IActionResult Delete(Guid id)
+    {
+        lock (_lock)
+        {
+            var card = _cards.FirstOrDefault(c => c.Id == id);
+
+            if (card == null)
+            {
+                return NotFound();
+            }
+
+            _cards.Remove(card);
+
+            return NoContent();
+        }
+    }
 }
