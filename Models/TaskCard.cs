@@ -20,6 +20,6 @@ public class TaskCard
     public CardType CardType { get; set; } = CardType.Common;
     public CardStatus Status { get; set; } = CardStatus.Pending;
     public int Points { get; set; }
-    public DateTime CreatedTime { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? CompletedAt { get; set; } = null;
 }

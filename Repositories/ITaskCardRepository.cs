@@ -8,5 +8,5 @@ public interface ITaskCardRepository
     Task<TaskCard?> GetByIdAsync(Guid id);
     Task<TaskCard> AddAsync(TaskCard card);
     Task<bool> UpdateAsync(TaskCard card);
-    Task<bool> DeleteAsync(TaskCard card);
+    Task<bool> DeleteAsync(Guid id);
 }
